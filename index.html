@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Я — студент ВШЭ</title>
+    <base target="_self">
+    <link rel="icon" href="hse.png" type="image/png">
+    <style>
+        th, td { padding: .25rem .5rem; text-align: left; }
+        col:first-child { background: #f2f2f2; }
+        h5 { font-size: 1rem; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Я — студент ВШЭ</h1>
+        <nav aria-label="Основная навигация">
+            <a href="index.html" aria-current="page">Главная</a> |
+            <a href="feedback.html">Обратная связь</a>
+        </nav>
+    </header>
+
+    <main>
+        <article>
+            <h2>Обо мне</h2>
+            <figure>
+                <picture>
+                    <img src="hse.png" width="160" height="160" alt="Логотип ВШЭ" usemap="#hse-map">
+                </picture>
+                <figcaption>Высшая школа экономики</figcaption>
+            </figure>
+            <map name="hse-map">
+                <area shape="rect" coords="0,0,159,159" href="#education" alt="Где я учусь">
+            </map>
+
+            <p id="education"><strong>Андреев Дмитрий Алексеевич</strong><br>
+                4-й курс, направление <mark>«Прикладная математика»</mark>.</p>
+            <p>Учусь, работаю и мало сплю. Люблю находить <em>изящные решения сложных проблем</em>
+                и узнавать о мире что-то новое.</p>
+
+            <details>
+                <summary>Подробнее об интересах</summary>
+                <ul>
+                    <li>Спортивный покер</li>
+                    <li>Формула-1</li>
+                    <li>Тренажёрный зал</li>
+                    <li>Лего</li>
+                </ul>
+            </details>
+
+            <details>
+                <summary>Об учёбе</summary>
+                <section>
+                    <h3>Учёба</h3>
+                    <h4>Программа и курс</h4>
+                    <table>
+                        <caption>Сведения об учёбе</caption>
+                        <colgroup>
+                            <col>
+                            <col>
+                        </colgroup>
+                        <thead>
+                            <tr><th scope="col">Параметр</th><th scope="col">Значение</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><th scope="row">Вуз</th><td>НИУ ВШЭ</td></tr>
+                            <tr><th scope="row">Направление</th><td>Прикладная математика</td></tr>
+                        </tbody>
+                        <tfoot>
+                            <tr>
+                                <th scope="row">Текущий курс</th>
+                                <td><data value="4">4-й</data> <canvas id="course" width="44" height="10" aria-hidden="true"></canvas></td>
+                            </tr>
+                        </tfoot>
+                    </table>
+                    <section>
+                        <h5>Что мне нравится в математике</h5>
+                        <p>Искать простые решения сложных задач.</p>
+                    </section>
+                </section>
+                <aside>
+                    <h3>Чем я занимаюсь</h3>
+                    <ul>
+                        <li>Учусь.</li>
+                        <li>Работаю.</li>
+                    </ul>
+                </aside>
+            </details>
+        </article>
+
+    </main>
+
+    <footer>
+        <hr>
+        <p>Дмитрий Андреев · <time datetime="2026">2026</time></p>
+    </footer>
+
+    <script>
+        const course = document.querySelector('#course');
+        const context = course.getContext('2d');
+        const courseNumber = Number(document.querySelector('data').value);
+        context.fillStyle = '#164087';
+        for (let index = 0; index < courseNumber; index += 1) {
+            context.fillRect(index * 11, 0, 8, 10);
+        }
+    </script>
+</body>
+</html>

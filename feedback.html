@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Обратная связь — Я студент ВШЭ</title>
+    <link rel="icon" href="hse.png" type="image/png">
+</head>
+<body>
+    <header>
+        <h1>Обратная связь</h1>
+        <nav aria-label="Основная навигация">
+            <a href="index.html">Главная</a> |
+            <a href="feedback.html" aria-current="page">Обратная связь</a>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Поля обратной связи -->
+        <form id="feedback-form">
+            <fieldset>
+                <legend>Ваше сообщение</legend>
+                <p>
+                    <label for="name">Имя</label><br>
+                    <input id="name" name="name" autocomplete="name" required>
+                </p>
+                <p>
+                    <label for="email">Электронная почта</label><br>
+                    <input type="email" id="email" name="email" autocomplete="email" required>
+                </p>
+                <p>
+                    <label for="subject">Тема</label><br>
+                    <select id="subject" name="subject" required>
+                        <option value="">Выберите тему</option>
+                        <optgroup label="Учёба">
+                            <option value="hse">Вопрос о ВШЭ</option>
+                            <option value="math">Вопрос о прикладной математике</option>
+                        </optgroup>
+                        <optgroup label="Другое">
+                            <option value="site">Отзыв о сайте</option>
+                            <option value="other">Другая тема</option>
+                        </optgroup>
+                    </select>
+                </p>
+                <p>
+                    <label for="course">Ваш курс (необязательно)</label><br>
+                    <input type="number" id="course" name="course" min="1" list="courses">
+                    <datalist id="courses">
+                        <option value="1"></option>
+                        <option value="2"></option>
+                        <option value="3"></option>
+                        <option value="4"></option>
+                    </datalist>
+                </p>
+                <p>
+                    <label for="message">Сообщение</label><br>
+                    <textarea id="message" name="message" rows="5" cols="28" required></textarea>
+                </p>
+                <div>
+                    <button type="submit" disabled>Отправить</button>
+                </div>
+                <output id="result" aria-live="polite"></output>
+                <noscript><p>Для проверки формы включите JavaScript.</p></noscript>
+            </fieldset>
+        </form>
+    </main>
+
+    <footer>
+        <hr>
+        <p>Дмитрий Андреев · <time datetime="2026">2026</time></p>
+    </footer>
+
+    <script>
+        const form = document.querySelector('#feedback-form');
+        const result = document.querySelector('#result');
+        form.addEventListener('submit', (event) => {
+            event.preventDefault();
+            result.value = 'Форма заполнена.';
+        });
+        form.addEventListener('input', () => {
+            result.value = '';
+        });
+        form.querySelector('button').disabled = false;
+    </script>
+</body>
+</html>
