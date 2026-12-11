@@ -6,42 +6,46 @@
     <title>Я — студент ВШЭ</title>
     <base target="_self">
     <link rel="icon" href="hse.png" type="image/png">
+    <link rel="stylesheet" href="style.css">
     <style>
-        th, td { padding: .25rem .5rem; text-align: left; }
-        col:first-child { background: #f2f2f2; }
-        h5 { font-size: 1rem; }
+        col:first-child { background-color: #edf3fa; }
+        #course { vertical-align: middle; }
     </style>
 </head>
 <body>
     <header>
         <h1>Я — студент ВШЭ</h1>
         <nav aria-label="Основная навигация">
-            <a href="index.html" aria-current="page">Главная</a> |
+            <a href="index.html" aria-current="page">Главная</a>
             <a href="feedback.html">Обратная связь</a>
         </nav>
     </header>
 
-    <main>
+    <main class="panel">
         <article>
             <h2>Обо мне</h2>
-            <figure>
-                <picture>
-                    <img src="hse.png" width="160" height="160" alt="Логотип ВШЭ" usemap="#hse-map">
-                </picture>
-                <figcaption>Высшая школа экономики</figcaption>
-            </figure>
-            <map name="hse-map">
-                <area shape="rect" coords="0,0,159,159" href="#education" alt="Где я учусь">
-            </map>
+            <div class="profile">
+                <div>
+                    <p id="education"><strong>Андреев Дмитрий Алексеевич</strong><br>
+                        4-й курс, направление <mark>«Прикладная математика»</mark>.</p>
+                    <p style="margin-bottom: 0">Учусь, работаю и мало сплю. Люблю находить
+                        <em>изящные решения сложных проблем</em> и узнавать о мире что-то новое.</p>
+                </div>
 
-            <p id="education"><strong>Андреев Дмитрий Алексеевич</strong><br>
-                4-й курс, направление <mark>«Прикладная математика»</mark>.</p>
-            <p>Учусь, работаю и мало сплю. Люблю находить <em>изящные решения сложных проблем</em>
-                и узнавать о мире что-то новое.</p>
+                <figure>
+                    <picture>
+                        <img src="hse.png" width="160" height="160" alt="Логотип ВШЭ" usemap="#hse-map">
+                    </picture>
+                    <figcaption style="max-width: 13rem">Высшая школа экономики</figcaption>
+                </figure>
+                <map name="hse-map">
+                    <area shape="rect" coords="0,0,159,159" href="#education" alt="Где я учусь">
+                </map>
+            </div>
 
             <details>
                 <summary>Подробнее об интересах</summary>
-                <ul>
+                <ul class="interests">
                     <li>Спортивный покер</li>
                     <li>Формула-1</li>
                     <li>Тренажёрный зал</li>
@@ -88,7 +92,6 @@
                 </aside>
             </details>
         </article>
-
     </main>
 
     <footer>

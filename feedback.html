@@ -5,21 +5,26 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Обратная связь — Я студент ВШЭ</title>
     <link rel="icon" href="hse.png" type="image/png">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        #feedback-form textarea { resize: vertical; }
+        #feedback-form input[type="number"] { max-width: 8rem; }
+    </style>
 </head>
 <body>
     <header>
         <h1>Обратная связь</h1>
         <nav aria-label="Основная навигация">
-            <a href="index.html">Главная</a> |
+            <a href="index.html">Главная</a>
             <a href="feedback.html" aria-current="page">Обратная связь</a>
         </nav>
     </header>
 
-    <main>
+    <main class="panel">
         <!-- Поля обратной связи -->
         <form id="feedback-form">
             <fieldset>
-                <legend>Ваше сообщение</legend>
+                <legend style="padding-left: 0">Ваше сообщение</legend>
                 <p>
                     <label for="name">Имя</label><br>
                     <input id="name" name="name" autocomplete="name" required>
@@ -43,7 +48,7 @@
                     </select>
                 </p>
                 <p>
-                    <label for="course">Ваш курс (необязательно)</label><br>
+                    <label for="course">Ваш курс <span style="font-weight: normal">(необязательно)</span></label><br>
                     <input type="number" id="course" name="course" min="1" list="courses">
                     <datalist id="courses">
                         <option value="1"></option>
