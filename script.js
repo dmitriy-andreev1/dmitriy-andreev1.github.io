@@ -27,7 +27,7 @@ function initMap(target) {
         return;
     }
 
-    const center = openLayers.proj.fromLonLat([37.633428, 55.761553]);
+    const center = openLayers.proj.fromLonLat([37.4098, 55.8035]);
     const source = new openLayers.source.OSM({ maxZoom: 19 });
     const pin = new openLayers.Feature(new openLayers.geom.Point(center));
     pin.setStyle(new openLayers.style.Style({
@@ -60,11 +60,11 @@ function initMap(target) {
 function getReply(message) {
     const topics = [
         {
-            keywords: /вшэ|вышк|уч[её]б|университет|математик|курс/iu,
+            keywords: /вшэ|вышк|миэм|строгин|уч[её]б|университет|математик|курс/iu,
             replies: [
                 'Я учусь на четвёртом курсе прикладной математики.',
                 'В математике мне нравится искать простые решения сложных задач.',
-                'Если ищешь корпус ВШЭ, на карте отмечена Мясницкая, 20.'
+                'На карте отмечен МИЭМ в Строгине, на Таллинской улице, 34.'
             ]
         },
         {
