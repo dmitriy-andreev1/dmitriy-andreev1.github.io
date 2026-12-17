@@ -10,6 +10,7 @@
         #feedback-form textarea { resize: vertical; }
         #feedback-form input[type="number"] { max-width: 8rem; }
     </style>
+    <script defer src="script.js"></script>
 </head>
 <body>
     <header>
@@ -75,17 +76,5 @@
         <p>Дмитрий Андреев · <time datetime="2026">2026</time></p>
     </footer>
 
-    <script>
-        const form = document.querySelector('#feedback-form');
-        const result = document.querySelector('#result');
-        form.addEventListener('submit', (event) => {
-            event.preventDefault();
-            result.value = 'Форма заполнена.';
-        });
-        form.addEventListener('input', () => {
-            result.value = '';
-        });
-        form.querySelector('button').disabled = false;
-    </script>
 </body>
 </html>

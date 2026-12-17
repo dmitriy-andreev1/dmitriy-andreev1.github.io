@@ -6,11 +6,14 @@
     <title>Я — студент ВШЭ</title>
     <base target="_self">
     <link rel="icon" href="hse.png" type="image/png">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/ol@10.6.1/ol.css">
     <link rel="stylesheet" href="style.css">
     <style>
         col:first-child { background-color: #edf3fa; }
         #course { vertical-align: middle; }
     </style>
+    <script defer src="https://cdn.jsdelivr.net/npm/ol@10.6.1/dist/ol.js"></script>
+    <script defer src="script.js"></script>
 </head>
 <body>
     <header>
@@ -92,6 +95,39 @@
                 </aside>
             </details>
         </article>
+
+        <div class="page-tools">
+            <section aria-labelledby="map-title">
+                <h2 id="map-title">ВШЭ на карте</h2>
+                <p class="map-address">
+                    <a href="https://www.openstreetmap.org/?mlat=55.761553&amp;mlon=37.633428#map=17/55.761553/37.633428">Москва, Мясницкая улица, 20</a>
+                </p>
+                <div id="campus-map" class="campus-map" role="region" aria-label="Интерактивная карта ВШЭ" tabindex="0">
+                    <p id="map-status" role="status">Загружается карта…</p>
+                </div>
+                <noscript><p>Для интерактивной карты включите JavaScript.</p></noscript>
+            </section>
+
+            <section aria-labelledby="chat-title">
+                <h2 id="chat-title">Чат с Дмитрием</h2>
+                <div id="chat-log" class="chat-log" role="log" aria-label="Сообщения чата" tabindex="0">
+                    <p class="chat-bubble">
+                        <strong>Дмитрий · автоответ</strong>
+                        Привет! Спроси меня про ВШЭ, покер, Формулу-1, зал или Лего.
+                    </p>
+                </div>
+                <form id="chat-form" class="chat-form">
+                    <label for="chat-message">Сообщение</label>
+                    <input type="text" id="chat-message" maxlength="500" required>
+                    <div class="chat-actions">
+                        <button type="submit" disabled>Отправить</button>
+                        <button type="button" id="voice-button" class="voice-button" disabled>Записать голосовое</button>
+                    </div>
+                    <p id="voice-status" class="voice-status" role="status"></p>
+                </form>
+                <noscript><p>Для работы чата включите JavaScript.</p></noscript>
+            </section>
+        </div>
     </main>
 
     <footer>
@@ -99,14 +135,5 @@
         <p>Дмитрий Андреев · <time datetime="2026">2026</time></p>
     </footer>
 
-    <script>
-        const course = document.querySelector('#course');
-        const context = course.getContext('2d');
-        const courseNumber = Number(document.querySelector('data').value);
-        context.fillStyle = '#164087';
-        for (let index = 0; index < courseNumber; index += 1) {
-            context.fillRect(index * 11, 0, 8, 10);
-        }
-    </script>
 </body>
 </html>
